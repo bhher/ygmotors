@@ -14,7 +14,7 @@ function Posts() {
     const keyword = query.trim().toLowerCase()
     return posts.filter((post) => {
       const matchCategory = category === 'all' || post.category === category
-      const haystack = `${post.title} ${post.summary} ${post.tags.join(' ')}`.toLowerCase()
+      const haystack = `${post.title} ${post.originalTitle || ''} ${post.summary} ${post.tags.join(' ')}`.toLowerCase()
       const matchQuery = !keyword || haystack.includes(keyword)
       return matchCategory && matchQuery
     })
@@ -62,7 +62,9 @@ function Posts() {
             </div>
           </div>
 
-          <p className="result-count">{filtered.length}건의 시공사례</p>
+          <p className="result-count">
+            {filtered.length}건의 시공사례 · 기간과 비용은 참고용이며 실제 견적은 상담 후 안내합니다.
+          </p>
 
           {filtered.length > 0 ? (
             <div className="post-grid">

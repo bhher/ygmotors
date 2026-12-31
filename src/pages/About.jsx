@@ -88,6 +88,9 @@ function About() {
             <a className="btn btn-kakao" href={site.kakaoUrl} target="_blank" rel="noreferrer">
               카톡상담
             </a>
+            <a className="btn btn-naver" href={site.mapUrl} target="_blank" rel="noreferrer">
+              네이버 지도
+            </a>
             <a className="btn btn-dark" href={site.blogUrl} target="_blank" rel="noreferrer">
               네이버 블로그
             </a>

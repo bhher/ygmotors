@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, MessageCircle, Phone, ShieldCheck, Sparkles, Wrench } from 'lucide-react'
+import { ArrowRight, Award, BadgeCheck, ChevronDown, Clock, MapPin, Phone, ShieldCheck } from 'lucide-react'
+import HeroSlider from '../components/HeroSlider'
 import Seo from '../components/Seo'
 import PostCard from '../components/PostCard'
+import PhotoGuide from '../components/PhotoGuide'
+import { faqs, repairSteps } from '../data/guide'
 import { useContent } from '../context/ContentContext'
 
 const services = [
@@ -23,11 +26,11 @@ const services = [
   },
 ]
 
-const process = [
-  { step: '01', title: '사진 상담', text: '차종과 손상 부위 사진을 보내주시면 수리 방향을 먼저 안내합니다.' },
-  { step: '02', title: '입고 점검', text: '실차로 도장 깊이와 변형, 센서 이상 여부를 확인합니다.' },
-  { step: '03', title: '복원 작업', text: '판금, 도색, 덴트 등 차량 상태에 맞는 작업을 진행합니다.' },
-  { step: '04', title: '검수 · 출고', text: '색상과 면을 확인한 뒤 무료 세차로 마무리합니다.' },
+const trustItems = [
+  { key: 'trustCareer', Icon: Award },
+  { key: 'trustInsurance', Icon: ShieldCheck },
+  { key: 'trustWarranty', Icon: BadgeCheck },
+  { key: 'trustSameDay', Icon: Clock },
 ]
 
 function Home() {
@@ -42,55 +45,22 @@ function Home() {
         description={site.description}
       />
 
-      <section className="hero">
-        <div className="hero-media" aria-hidden="true">
-          <img src="/images/hero-car.jpg" alt="" />
-        </div>
-        <div className="container hero-copy">
-          <p className="eyebrow light">용인 수지 자동차 외형복원</p>
-          <h1>교환보다 복원,<br />본래의 컨디션으로</h1>
-          <p className="hero-brand">{site.nameEn}</p>
-          <p className="hero-services">판금도색 · 범퍼복원 · 덴트 · 보험수리</p>
-          <div className="hero-actions">
-            <a className="btn btn-light" href={site.phoneHref}>
-              <Phone size={16} />
-              전화 상담 {site.phone}
-            </a>
-            <a className="btn btn-kakao" href={site.kakaoUrl} target="_blank" rel="noreferrer">
-              <MessageCircle size={16} />
-              카톡상담
-            </a>
-            <Link className="btn btn-ghost" to="/posts">
-              시공사례 보기
-              <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <HeroSlider site={site} />
 
-      <section className="trust-bar">
-        <div className="container trust-grid">
-          <div>
-            <Wrench size={18} />
-            <strong>외형복원 전문</strong>
-            <span>판금도색 · 덴트</span>
-          </div>
-          <div>
-            <ShieldCheck size={18} />
-            <strong>보험수리</strong>
-            <span>자차 · 대물</span>
-          </div>
-          <div>
-            <Sparkles size={18} />
-            <strong>수입차 작업</strong>
-            <span>테슬라 · BMW · 아우디</span>
-          </div>
-          <div>
-            <Phone size={18} />
-            <strong>상담 문의</strong>
-            <span>{site.phone}</span>
-          </div>
-        </div>
+      <section className="trust-bar" aria-label="YG모터스 핵심 안내">
+        <ul className="container trust-grid">
+          {trustItems
+            .filter((item) => site[item.key])
+            .map(({ key, Icon }) => (
+              <li key={key}>
+                <Icon size={26} aria-hidden="true" />
+                <div>
+                  <strong>{site[key]}</strong>
+                  <span>{site[`${key}Text`]}</span>
+                </div>
+              </li>
+            ))}
+        </ul>
       </section>
 
       <section className="section">
@@ -117,6 +87,7 @@ function Home() {
             <div>
               <p className="eyebrow">WORKS</p>
               <h2>최신 시공사례</h2>
+              <p>수리 전후를 비교해 보세요. 기간과 비용은 참고용이며 실제 견적은 상담 후 안내합니다.</p>
             </div>
             <Link to="/posts" className="text-link">
               전체 보기 <ArrowRight size={16} />
@@ -134,10 +105,10 @@ function Home() {
         <div className="container">
           <div className="section-head">
             <p className="eyebrow">PROCESS</p>
-            <h2>상담부터 출고까지</h2>
+            <h2>상담부터 출고까지 6단계</h2>
           </div>
           <ol className="process-grid">
-            {process.map((item) => (
+            {repairSteps.map((item) => (
               <li key={item.step}>
                 <span>{item.step}</span>
                 <h3>{item.title}</h3>
@@ -145,6 +116,20 @@ function Home() {
               </li>
             ))}
           </ol>
+
+          <div className="guide-block" id="photo-guide">
+            <div className="section-head row">
+              <div>
+                <p className="eyebrow">PHOTO GUIDE</p>
+                <h2>상담 사진 찍는 법</h2>
+                <p>이렇게 세 장을 찍어 보내주시면 더 정확하게 상담해 드릴 수 있습니다.</p>
+              </div>
+              <Link to="/contact#inquiry" className="btn btn-dark">
+                사진 첨부해 문의하기 <ArrowRight size={16} />
+              </Link>
+            </div>
+            <PhotoGuide />
+          </div>
         </div>
       </section>
 
@@ -159,6 +144,46 @@ function Home() {
               <PostCard key={post.id} post={post} />
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section" id="faq">
+        <div className="container faq-layout">
+          <div className="section-head">
+            <p className="eyebrow">FAQ</p>
+            <h2>자주 묻는 질문</h2>
+            <p>찾는 답이 없다면 편하게 물어보세요.</p>
+            <a className="btn btn-outline" href={site.phoneHref}>
+              <Phone size={16} aria-hidden="true" />
+              전화로 물어보기
+            </a>
+          </div>
+          <div className="faq-list">
+            {faqs.map((item, index) => (
+              <details key={item.question} open={index === 0}>
+                <summary>
+                  <span aria-hidden="true">Q</span>
+                  {item.question}
+                  <ChevronDown size={20} aria-hidden="true" />
+                </summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="location-band" aria-label="오시는 길">
+        <div className="container cta-inner">
+          <div>
+            <p className="eyebrow">LOCATION</p>
+            <h2>오시는 길</h2>
+            <p>{site.address}</p>
+          </div>
+          <a className="btn btn-naver" href={site.mapUrl} target="_blank" rel="noreferrer">
+            <MapPin size={18} aria-hidden="true" />
+            네이버 지도에서 보기
+          </a>
         </div>
       </section>
 

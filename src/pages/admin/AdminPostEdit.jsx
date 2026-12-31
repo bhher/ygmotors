@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useContent } from '../../context/ContentContext'
 import { categories } from '../../data/categories'
 import { findPostById, normalizePost, slugify } from '../../lib/posts'
+import { compressPhoto } from '../../lib/photos'
 
 const emptyPost = {
   id: '',
@@ -12,6 +13,11 @@ const emptyPost = {
   tags: '',
   summary: '',
   content: '',
+  duration: '',
+  costRange: '',
+  estimateNote: '',
+  beforeImage: '',
+  afterImage: '',
   thumbnail: '',
   gallery: '',
   naverUrl: '',
@@ -40,6 +46,20 @@ function AdminPostEdit() {
   const handleChange = (event) => {
     const { name, value, type, checked } = event.target
     setForm((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }))
+  }
+
+  const handleUpload = async (event) => {
+    const { name, files } = event.target
+    const file = files?.[0]
+    event.target.value = ''
+    if (!file) return
+    setError('')
+    try {
+      const src = await compressPhoto(file)
+      setForm((prev) => ({ ...prev, [name]: src }))
+    } catch (err) {
+      setError(err.message)
+    }
   }
 
   const handleSubmit = async (event) => {
@@ -115,6 +135,46 @@ function AdminPostEdit() {
             placeholder="문단 사이는 빈 줄로 구분해 주세요."
           />
         </label>
+        <label>
+          소요 기간
+          <input name="duration" value={form.duration} onChange={handleChange} placeholder="예: 2~3일 (비워 두면 '상담 후 안내')" />
+        </label>
+        <label>
+          비용 범위
+          <input name="costRange" value={form.costRange} onChange={handleChange} placeholder="예: 25~40만 원 (비워 두면 '상담 후 안내')" />
+        </label>
+        <label>
+          기간 · 비용 안내 문구
+          <textarea name="estimateNote" rows="2" value={form.estimateNote} onChange={handleChange} />
+        </label>
+        {[
+          ['beforeImage', '비포(수리 전) 사진'],
+          ['afterImage', '애프터(수리 후) 사진'],
+        ].map(([name, label]) => (
+          <fieldset key={name} className="photo-field admin-fieldset">
+            <legend>{label}</legend>
+            {form[name] && <img className="admin-preview" src={form[name]} alt={label} />}
+            <label>
+              사진 올리기
+              <input name={name} type="file" accept="image/*" onChange={handleUpload} />
+            </label>
+            {form[name].startsWith('data:') ? (
+              <button
+                className="btn btn-outline"
+                type="button"
+                onClick={() => setForm((prev) => ({ ...prev, [name]: '' }))}
+              >
+                올린 사진 삭제
+              </button>
+            ) : (
+              <label>
+                또는 이미지 경로
+                <input name={name} value={form[name]} onChange={handleChange} placeholder="/images/compare/..." />
+              </label>
+            )}
+          </fieldset>
+        ))}
+        <p className="field-hint">비포와 애프터 사진이 모두 있어야 전후 비교가 표시됩니다.</p>
         <label>
           대표 이미지 경로
           <input name="thumbnail" value={form.thumbnail} onChange={handleChange} placeholder="/images/posts/..." />

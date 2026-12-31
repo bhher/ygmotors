@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { MapPin } from 'lucide-react'
 import { useContent } from '../context/ContentContext'
 
 function Footer() {
@@ -11,6 +12,12 @@ function Footer() {
           <p className="footer-brand">{site.nameEn}</p>
           <p>{site.name} · {site.tagline}</p>
           <p>{site.address}</p>
+          <p>
+            <a className="text-link footer-map" href={site.mapUrl} target="_blank" rel="noreferrer">
+              <MapPin size={16} aria-hidden="true" />
+              네이버 지도에서 보기
+            </a>
+          </p>
         </div>
         <div>
           <p>상담 전화</p>

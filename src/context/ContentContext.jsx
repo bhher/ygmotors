@@ -13,7 +13,7 @@ import {
   updateDoc,
 } from 'firebase/firestore'
 import { db, isFirebaseConfigured } from '../lib/firebase'
-import { site as defaultSite } from '../data/site'
+import { mergeSite, site as defaultSite } from '../data/site'
 import { allPosts as localPosts } from '../data/posts'
 import { normalizePost, sortPosts } from '../lib/posts'
 
@@ -48,7 +48,7 @@ export function ContentProvider({ children }) {
 
     const unsubSettings = onSnapshot(doc(db, 'settings', 'site'), (snapshot) => {
       if (snapshot.exists()) {
-        setSite({ ...defaultSite, ...snapshot.data() })
+        setSite(mergeSite(snapshot.data()))
       }
     })
 

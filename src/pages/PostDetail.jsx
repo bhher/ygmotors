@@ -2,6 +2,8 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react'
 import Seo from '../components/Seo'
 import PostCard from '../components/PostCard'
+import BeforeAfter from '../components/BeforeAfter'
+import CaseFacts from '../components/CaseFacts'
 import { categories } from '../data/categories'
 import { useContent } from '../context/ContentContext'
 import { findPostById, getAdjacentPosts, getRelatedPosts } from '../lib/posts'
@@ -39,7 +41,18 @@ function PostDetail() {
             <time dateTime={post.date}>{post.date.replaceAll('-', '. ')}</time>
             <span>{post.tags.join(' · ')}</span>
           </p>
-          <img className="article-cover" src={post.thumbnail} alt="" />
+          {post.beforeImage && post.afterImage ? (
+            <BeforeAfter post={post} large />
+          ) : (
+            <img className="article-cover" src={post.thumbnail} alt="" />
+          )}
+          <div className="case-facts-box">
+            <CaseFacts post={post} large />
+            <p>
+              {post.estimateNote ? `${post.estimateNote} ` : ''}
+              실제 기간과 비용은 차량 상태를 확인한 뒤 안내해 드립니다.
+            </p>
+          </div>
           <p className="article-summary">{post.summary}</p>
           {post.content.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
@@ -56,12 +69,17 @@ function PostDetail() {
             </div>
           )}
 
-          {post.naverUrl && (
-            <a className="btn btn-dark" href={post.naverUrl} target="_blank" rel="noreferrer">
-              네이버 원문 보기
-              <ExternalLink size={16} />
-            </a>
-          )}
+          <div className="hero-actions">
+            <Link className="btn btn-dark" to="/contact#inquiry">
+              비슷한 수리 문의하기
+            </Link>
+            {post.naverUrl && (
+              <a className="btn btn-outline" href={post.naverUrl} target="_blank" rel="noreferrer">
+                네이버 원문 보기
+                <ExternalLink size={16} />
+              </a>
+            )}
+          </div>
         </div>
       </article>
 

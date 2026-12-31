@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react'
 import { useContent } from '../../context/ContentContext'
 
+const trustFields = [
+  ['trustCareer', '경력'],
+  ['trustInsurance', '보험수리'],
+  ['trustWarranty', '보증'],
+  ['trustSameDay', '당일 출고'],
+]
+
 function AdminSettings() {
   const { site, saveSite } = useContent()
   const [form, setForm] = useState(site)
@@ -61,7 +68,7 @@ function AdminSettings() {
           <input name="blogUrl" value={form.blogUrl || ''} onChange={handleChange} />
         </label>
         <label>
-          지도 주소
+          네이버 지도 주소
           <input name="mapUrl" value={form.mapUrl || ''} onChange={handleChange} />
         </label>
         <label>
@@ -72,6 +79,21 @@ function AdminSettings() {
           사이트 설명
           <textarea name="description" rows="3" value={form.description || ''} onChange={handleChange} />
         </label>
+        <h2>첫 화면 신뢰 지표</h2>
+        <p className="field-hint">제목을 비워 두면 해당 항목이 숨겨집니다.</p>
+        {trustFields.map(([key, label]) => (
+          <fieldset key={key} className="photo-field admin-fieldset">
+            <legend>{label}</legend>
+            <label>
+              제목
+              <input name={key} value={form[key] || ''} onChange={handleChange} />
+            </label>
+            <label>
+              설명
+              <input name={`${key}Text`} value={form[`${key}Text`] || ''} onChange={handleChange} />
+            </label>
+          </fieldset>
+        ))}
         <button className="btn btn-dark" type="submit">
           저장
         </button>

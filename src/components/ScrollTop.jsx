@@ -3,12 +3,14 @@ import { useLocation } from 'react-router-dom'
 import { ArrowUp } from 'lucide-react'
 
 function ScrollTop() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
+    const target = hash ? document.getElementById(hash.slice(1)) : null
+    if (target) target.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }, [pathname, hash])
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 400)
