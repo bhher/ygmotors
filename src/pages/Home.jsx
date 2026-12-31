@@ -1,5 +1,6 @@
+import { createElement } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Award, BadgeCheck, ChevronDown, Clock, MapPin, Phone, ShieldCheck } from 'lucide-react'
+import { ArrowRight, CalendarCheck, Camera, Car, Paintbrush, ScanSearch, Wrench, Award, BadgeCheck, ChevronDown, Clock, MapPin, Phone, ShieldCheck } from 'lucide-react'
 import HeroSlider from '../components/HeroSlider'
 import Seo from '../components/Seo'
 import PostCard from '../components/PostCard'
@@ -25,6 +26,15 @@ const services = [
     text: '자차·대물 보험 접수 후 수리 절차와 렌트, 교통비 안내까지 함께 도와드립니다.',
   },
 ]
+
+const stepIcons = {
+  '01': Camera,
+  '02': CalendarCheck,
+  '03': ScanSearch,
+  '04': Wrench,
+  '05': Paintbrush,
+  '06': Car,
+}
 
 const trustItems = [
   { key: 'trustCareer', Icon: Award },
@@ -111,7 +121,11 @@ function Home() {
             {repairSteps.map((item) => (
               <li key={item.step}>
                 <span>{item.step}</span>
-                <h3>{item.title}</h3>
+                <h3>
+                  {stepIcons[item.step] &&
+                    createElement(stepIcons[item.step], { size: 22, strokeWidth: 1.75, 'aria-hidden': true })}
+                  {item.title}
+                </h3>
                 <p>{item.text}</p>
               </li>
             ))}
